@@ -32,6 +32,7 @@ import { Link, Outlet } from "react-router-dom";
 const categoryItems = [
   { title: "Tài khoản", url: "./tai-khoan", icon: Home },
   { title: "Bài đăng", url: "./bai-dang", icon: Building2 },
+  { title: "Lịch hẹn", url: "./lich-hen", icon: Building2 },
   { title: "Hợp đồng", url: "./hop-dong", icon: Building },
   {
     title: "Lịch sử thanh toán",
@@ -50,7 +51,7 @@ export default function AdminLayout() {
   return (
     <SidebarProvider defaultOpen={true}>
       <div className="flex min-h-screen w-full">
-        <Sidebar collapsible="icon">
+        <Sidebar collapsible="icon" className="z-[11]">
           {/* Header */}
           <SidebarHeader>
             <SidebarMenu>

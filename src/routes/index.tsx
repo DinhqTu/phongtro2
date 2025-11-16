@@ -41,6 +41,8 @@ import ReportsPage from "@/pages/admin/reports/ReportsPage";
 import { default as AdminStatisticsPage } from "@/pages/admin/statistics/StatisticsPage";
 import UserDetailPage from "@/pages/admin/users/UserDetailPage";
 import UsersPage from "@/pages/admin/users/UsersPage";
+import AppointmentsPage from "@/pages/admin/appointments/AppointmentsPage";
+import ContractsPage from "@/pages/admin/contracts/ContractsPage";
 
 // Error Pages
 import AdminLayout from "@/components/layout/admin-layout";
@@ -73,6 +75,9 @@ import Message from "@/pages/tenant/messages/message";
 import PaymentHistory from "@/pages/tenant/payment-history/payment-history";
 import Property from "@/pages/tenant/properties/properties";
 import Recharge from "@/pages/tenant/recharge/recharge";
+import ListingsPage from "@/pages/admin/listings/ListingsPage";
+import PaymentsPage from "@/pages/admin/payments/PaymentsPage";
+import PricingPlansPage from "@/pages/admin/pricing-plans/PricingPlansPage";
 // Định nghĩa danh sách các loại phòng
 const PROPERTY_TYPES = [
   "phong-tro",
@@ -221,10 +226,10 @@ export const router = createBrowserRouter([
             path: "quan-ly-phong/:id/phong/:unit",
             element: <UpdateProperty />,
           },
-          // Properties
+          // Appointments
           {
             path: "quan-ly-cuoc-hen",
-            element: <ADAppointment />,
+            element: <AppointmentsPage />,
           },
           // Invoices
           {
@@ -337,8 +342,8 @@ export const router = createBrowserRouter([
   // ============================================
   {
     path: "/admin",
-    // element: <ProtectedRoute allowedRoles={["admin"]} />,
-    element: <ProtectedRoute />,
+    element: <ProtectedRoute allowedRoles={["admin"]} />,
+    // element: <ProtectedRoute />,
     children: [
       {
         element: <AdminLayout />,
@@ -349,17 +354,39 @@ export const router = createBrowserRouter([
           },
           // Users
           {
-            path: "users",
+            // path: "users",
+            path: "tai-khoan",
             element: <UsersPage />,
           },
           {
-            path: "users/:id",
+            path: "tai-khoan/:id",
             element: <UserDetailPage />,
+          },
+          // Listing
+          {
+            path: "bai-dang",
+            element: <ListingsPage />,
+          },
+          // Appointments
+          {
+            path: "lich-hen",
+            element: <AppointmentsPage />,
+          },
+          // Contracts
+          {
+            path: "hop-dong",
+            element: <ContractsPage />,
           },
           // Properties (Approval)
           {
-            path: "properties",
-            element: <AdminPropertiesPage />,
+            // path: "properties",
+            path: "lich-su-thanh-toan",
+            element: <PaymentsPage />,
+          },
+          {
+            // path: "properties",
+            path: "bang-gia-dich-vu",
+            element: <PricingPlansPage />,
           },
           {
             path: "properties/:id",

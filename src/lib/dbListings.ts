@@ -2,6 +2,15 @@ import type { ILandlordRef, IPropertyRef } from "@/store/types/common";
 import type { ICategory } from "./dbCategory";
 
 // LISTINGS
+
+export enum EListingStatus {
+  PENDING = "pending",
+  APPROVED = "approved",
+  REJECTED = "rejected",
+  ACTIVE = "active",
+  INACTIVE = "inactive",
+}
+
 export interface IListingUnit {
   id: string;
   code: string;
